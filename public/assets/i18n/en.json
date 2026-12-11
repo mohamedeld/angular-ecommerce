@@ -1,0 +1,20 @@
+{
+  "FORGOT_PASSWORD": {
+    "BACK": "Back",
+    "TITLE": "Forget Password",
+    "SUBTITLE": "Enter your registered email address to reset your password.",
+    "EMAIL_LABEL": "Email Address",
+    "EMAIL_REQUIRED": "Email is Required",
+    "EMAIL_INVALID": "Email is not valid",
+    "SEND_OTP": "Send OTP"
+  },
+  "HEADER": {
+    "HOME": "Home",
+    "SHOP": "Shop",
+    "OUR_STORY": "Our Story",
+    "BLOG": "Blog",
+    "CONTACT": "Contact Us",
+    "LOGIN": "Login",
+    "LANGUAGE": "Language"
+  }
+}

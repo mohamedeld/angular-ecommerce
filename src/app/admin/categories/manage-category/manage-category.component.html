@@ -1,0 +1,21 @@
+<div
+  mat-dialog-title
+  class="w-100 d-flex justify-content-between align-content-center"
+>
+  <div class="fw-bold">Add Category</div>
+  <button
+    class="btn border-0 d-flex justify-content-center align-items-center"
+    mat-dialog-close
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div mat-dialog-content>
+  <app-manage-category-form></app-manage-category-form>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-button cdkFocusInitial>Save</button>
+</div>

@@ -1,0 +1,29 @@
+<mat-toolbar color="primary">
+  <mat-toolbar-row>
+    <button mat-icon-button (click)="drawer.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div>Admin Portal</div>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-drawer-container class="app-drawer-container m-0">
+  <mat-drawer mode="side" [opened]="true" #drawer>
+    <mat-nav-list>
+      @for (item of menuItems(); track item.url) {
+        <a
+          mat-list-item
+          [routerLink]="item.url"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          @if (item.icon) {
+            <mat-icon>{{ item.icon }}</mat-icon>
+          }
+          {{ item.text }}
+        </a>
+      }
+    </mat-nav-list>
+  </mat-drawer>
+  <div class="p-2"><router-outlet /></div>
+</mat-drawer-container>
