@@ -1,1 +1,122 @@
-<p>register works!</p>
+<div class="container-fluid px-0 login-container">
+  <div class="row g-0 min-vh-100">
+    <!-- Image Section -->
+    <div class="col-lg-7 d-none d-lg-block">
+      <img
+        src="assets/images/register.png"
+        alt="Register"
+        class="img-fluid w-100 h-100 login-image"
+      />
+    </div>
+
+    <!-- Content Section -->
+    <div
+      class="col-12 col-lg-5 d-flex justify-content-center align-items-center"
+    >
+      <div
+        class="login-wrapper d-flex justify-content-center align-items-center flex-column px-4 px-md-5"
+      >
+        <div class="w-100">
+          <div class="mb-3">
+            <h1 class="fw-bold">Create New Account</h1>
+            <div class="text-muted">Please fill in the details below</div>
+          </div>
+
+          <!-- Your form here -->
+          <form [formGroup]="form" (ngSubmit)="signUp()">
+            <mat-form-field class="col-12" appearance="outline">
+              <mat-label>First Name</mat-label>
+              <input matInput type="text" formControlName="firstName" />
+              @if (form.get("firstName")?.hasError("required")) {
+                <mat-error>First name is required</mat-error>
+              }
+              @if (form.get("firstName")?.hasError("minlength")) {
+                <mat-error>First Name must be at least 3 characters</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="col-12 py-4" appearance="outline">
+              <mat-label>Last Name</mat-label>
+              <input matInput type="text" formControlName="lastName" />
+              @if (form.get("lastName")?.hasError("required")) {
+                <mat-error>Last name is required</mat-error>
+              }
+              @if (form.get("lastName")?.hasError("minlength")) {
+                <mat-error>Last Name must be at least 3 characters</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="col-12" appearance="outline">
+              <mat-label>Email Address</mat-label>
+              <input matInput type="email" formControlName="email" />
+              @if (form.get("email")?.hasError("required")) {
+                <mat-error>Email is required</mat-error>
+              }
+              @if (form.get("email")?.hasError("email")) {
+                <mat-error>Enter a valid email</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="col-12 py-4" appearance="outline">
+              <mat-label>Password</mat-label>
+              <input
+                matInput
+                [type]="isPasswordVisible() ? 'text' : 'password'"
+                formControlName="password"
+              />
+              <mat-icon matSuffix (click)="togglePasswordVisibility()">{{
+                isPasswordVisible() ? "visibility_off" : "visibility"
+              }}</mat-icon>
+              @if (form.get("password")?.hasError("required")) {
+                <mat-error>Password is required</mat-error>
+              }
+              @if (form.get("password")?.hasError("minlength")) {
+                <mat-error>Password must be at least 6 characters</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="col-12" appearance="outline">
+              <mat-label>Confirm Password</mat-label>
+              <input
+                matInput
+                [type]="isConfirmPasswordVisible() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                [errorStateMatcher]="passwordMatcher"
+              />
+              <mat-icon matSuffix (click)="toggleConfirmPasswordVisibility()">{{
+                isConfirmPasswordVisible() ? "visibility_off" : "visibility"
+              }}</mat-icon>
+              @if (form.get("confirmPassword")?.hasError("required")) {
+                <mat-error>Please confirm your password</mat-error>
+              }
+              @if (form.get("confirmPassword")?.hasError("minlength")) {
+                <mat-error>Password must be at least 6 characters</mat-error>
+              }
+              @if (
+                form.hasError("passwordMismatch") &&
+                form.get("confirmPassword")?.touched
+              ) {
+                <mat-error>Passwords do not match</mat-error>
+              }
+            </mat-form-field>
+            <div class="col-12 pt-2">
+              <mat-checkbox formControlName="acceptTerms"
+                >I agree to the <b>Terms & Conditions</b></mat-checkbox
+              >
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-dark py-2 w-100 mt-3">
+                SignUp
+              </button>
+            </div>
+          </form>
+          <div class="mt-4">
+            <div class="text-muted py-2">Already have an account?</div>
+            <button
+              [routerLink]="['/login']"
+              class="btn btn-outline-dark w-100"
+            >
+              Login Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
