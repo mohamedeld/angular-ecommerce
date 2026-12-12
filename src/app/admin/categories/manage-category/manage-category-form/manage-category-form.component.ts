@@ -14,6 +14,8 @@ import { CategoriesService } from '../../categories.service';
 import { Category, CreateCategory } from '../../categories.model';
 import { ToastrService } from 'ngx-toastr';
 import { Observable } from 'rxjs';
+import { MatDialogRef } from '@angular/material/dialog';
+import { ManageCategoryComponent } from '../manage-category.component';
 
 @Component({
   selector: 'app-manage-category-form',
@@ -32,6 +34,7 @@ export class ManageCategoryFormComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly categoriesService = inject(CategoriesService);
   private readonly toastr = inject(ToastrService);
+  private readonly dialogRef = inject(MatDialogRef<ManageCategoryComponent>);
 
   readonly formDirective =
     viewChild.required<FormGroupDirective>('formDirective');
@@ -62,9 +65,8 @@ export class ManageCategoryFormComponent {
         next: (value) => {
           this.toastr.success('Category added successfully', 'Success');
 
-          console.log('Category:', value);
-
           this.formDirective().resetForm();
+          this.dialogRef.close(true);
         },
         error: (err) => {
           this.toastr.error(
