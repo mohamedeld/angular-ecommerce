@@ -11,7 +11,8 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 import { lastValueFrom } from 'rxjs';
 import { provideHttpClient } from '@angular/common/http';
-
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideToastr } from 'ngx-toastr';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
@@ -30,6 +31,14 @@ export const appConfig: ApplicationConfig = {
       const saved = localStorage.getItem('lang') ?? 'en';
       document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
       return lastValueFrom(translate.use(saved));
+    }),
+    provideAnimations(),
+    provideToastr({
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+      closeButton: true,
+      progressBar: true,
     }),
   ],
 };

@@ -16,5 +16,20 @@
     "CONTACT": "اتصل بنا",
     "LOGIN": "تسجيل الدخول",
     "LANGUAGE": "اللغة"
+  },
+  "MANAGE_CATEGORY": {
+    "ARABIC_NAME": "الاسم بالعربية",
+    "ENGLISH_NAME": "الاسم بالإنجليزية",
+    "ARABIC_NAME_REQUIRED": "الاسم بالعربية مطلوب",
+    "ENGLISH_NAME_REQUIRED": "الاسم بالإنجليزية مطلوب",
+    "ARABIC_DESCRIPTION": "الوصف بالعربية",
+    "ENGLISH_DESCRIPTION": "الوصف بالإنجليزية",
+    "SLUG": "الرابط المختصر",
+    "ACTIVE": "نشط",
+    "ADD_CATEGORY": "إضافة تصنيف"
+  },
+  "COMMON": {
+    "CANCEL": "إلغاء",
+    "SAVE": "حفظ"
   }
 }

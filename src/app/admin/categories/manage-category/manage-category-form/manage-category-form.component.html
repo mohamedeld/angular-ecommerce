@@ -1,1 +1,52 @@
-<p>manage-category-form works!</p>
+<form [formGroup]="form" #formDirective="ngForm" class="bg-white rounded p-4">
+  <div formGroupName="name" class="row">
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_CATEGORY.ARABIC_NAME" | translate }}</mat-label>
+      <input type="text" matInput formControlName="ar" />
+      @if (form.get("name.ar")?.hasError("required")) {
+        <mat-error>{{
+          "MANAGE_CATEGORY.ARABIC_NAME_REQUIRED" | translate
+        }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_CATEGORY.ENGLISH_NAME" | translate }}</mat-label>
+      <input type="text" matInput formControlName="en" />
+      @if (form.get("name.en")?.hasError("required")) {
+        <mat-error>{{
+          "MANAGE_CATEGORY.ENGLISH_NAME_REQUIRED" | translate
+        }}</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <div formGroupName="description" class="row">
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{
+        "MANAGE_CATEGORY.ARABIC_DESCRIPTION" | translate
+      }}</mat-label>
+      <textarea matInput formControlName="ar"></textarea>
+    </mat-form-field>
+
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{
+        "MANAGE_CATEGORY.ENGLISH_DESCRIPTION" | translate
+      }}</mat-label>
+      <textarea matInput formControlName="en"></textarea>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_CATEGORY.SLUG" | translate }}</mat-label>
+      <input type="text" matInput formControlName="slug" />
+    </mat-form-field>
+
+    <div class="col-md-6 col-12 d-flex align-items-center">
+      <mat-slide-toggle formControlName="isActive" color="primary">
+        {{ "MANAGE_CATEGORY.ACTIVE" | translate }}
+      </mat-slide-toggle>
+    </div>
+  </div>
+</form>

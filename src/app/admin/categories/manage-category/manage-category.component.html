@@ -2,7 +2,10 @@
   mat-dialog-title
   class="w-100 d-flex justify-content-between align-content-center"
 >
-  <div class="fw-bold">Add Category</div>
+  <div class="fw-bold">
+    {{ "MANAGE_CATEGORY.ADD_CATEGORY" | translate }}
+  </div>
+
   <button
     class="btn border-0 d-flex justify-content-center align-items-center"
     mat-dialog-close
@@ -16,6 +19,11 @@
 </div>
 
 <div mat-dialog-actions>
-  <button mat-button mat-dialog-close>Cancel</button>
-  <button mat-button cdkFocusInitial>Save</button>
+  <button mat-button mat-dialog-close>
+    {{ "COMMON.CANCEL" | translate }}
+  </button>
+
+  <button mat-button cdkFocusInitial (click)="save($event)">
+    {{ "COMMON.SAVE" | translate }}
+  </button>
 </div>

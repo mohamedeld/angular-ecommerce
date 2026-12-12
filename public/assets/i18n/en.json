@@ -16,5 +16,20 @@
     "CONTACT": "Contact Us",
     "LOGIN": "Login",
     "LANGUAGE": "Language"
+  },
+  "MANAGE_CATEGORY": {
+    "ARABIC_NAME": "Arabic Name",
+    "ENGLISH_NAME": "English Name",
+    "ARABIC_NAME_REQUIRED": "Arabic name is required",
+    "ENGLISH_NAME_REQUIRED": "English name is required",
+    "ARABIC_DESCRIPTION": "Arabic Description",
+    "ENGLISH_DESCRIPTION": "English Description",
+    "SLUG": "Slug",
+    "ACTIVE": "Active",
+    "ADD_CATEGORY": "Add Category"
+  },
+  "COMMON": {
+    "CANCEL": "Cancel",
+    "SAVE": "Save"
   }
 }

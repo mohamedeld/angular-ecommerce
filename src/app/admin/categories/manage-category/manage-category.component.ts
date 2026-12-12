@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { ManageCategoryFormComponent } from './manage-category-form/manage-category-form.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-manage-category',
@@ -11,8 +12,14 @@ import { ManageCategoryFormComponent } from './manage-category-form/manage-categ
     MatButtonModule,
     MatIconModule,
     ManageCategoryFormComponent,
+    TranslatePipe,
   ],
   templateUrl: './manage-category.component.html',
   styleUrl: './manage-category.component.scss',
 })
-export class ManageCategoryComponent {}
+export class ManageCategoryComponent {
+  readonly manageForm = viewChild.required(ManageCategoryFormComponent);
+  save(event: Event) {
+    this.manageForm().save(event);
+  }
+}
