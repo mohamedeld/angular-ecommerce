@@ -19,4 +19,4 @@ export interface Category {
 
 export type CreateCategory = Omit<Category, 'id'>;
 
-export type UpdateCategory = Partial<CreateCategory>;
+export type UpdateCategory = Omit<Category, 'createdAt'>;

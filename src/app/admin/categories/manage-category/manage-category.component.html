@@ -3,7 +3,11 @@
   class="w-100 d-flex justify-content-between align-content-center"
 >
   <div class="fw-bold">
-    {{ "MANAGE_CATEGORY.ADD_CATEGORY" | translate }}
+    {{
+      data
+        ? ("MANAGE_CATEGORY.UPDATE_CATEGORY" | translate)
+        : ("MANAGE_CATEGORY.ADD_CATEGORY" | translate)
+    }}
   </div>
 
   <button
@@ -15,7 +19,7 @@
 </div>
 
 <div mat-dialog-content>
-  <app-manage-category-form></app-manage-category-form>
+  <app-manage-category-form [category]="data" />
 </div>
 
 <div mat-dialog-actions>

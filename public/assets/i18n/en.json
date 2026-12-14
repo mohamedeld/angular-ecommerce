@@ -26,7 +26,8 @@
     "ENGLISH_DESCRIPTION": "English Description",
     "SLUG": "Slug",
     "ACTIVE": "Active",
-    "ADD_CATEGORY": "Add Category"
+    "ADD_CATEGORY": "Add Category",
+    "UPDATE_CATEGORY": "Update Category"
   },
   "COMMON": {
     "CANCEL": "Cancel",

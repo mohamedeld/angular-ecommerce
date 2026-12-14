@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../core/services/api.service';
 import { map, Observable } from 'rxjs';
-import { Category, CreateCategory } from './categories.model';
+import { Category, CreateCategory, UpdateCategory } from './categories.model';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +12,12 @@ export class CategoriesService {
   addCategory(category: CreateCategory): Observable<Category> {
     return this.apiService.postRequest<Category, CreateCategory>(
       'categories',
+      category,
+    );
+  }
+  updateCategory(category: UpdateCategory): Observable<Category> {
+    return this.apiService.patchRequest<Category, UpdateCategory>(
+      `categories/${category?.id}`,
       category,
     );
   }

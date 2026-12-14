@@ -4,15 +4,17 @@ import { DialogService } from '../../core/services/dialog.service';
 import { ManageCategoryComponent } from './manage-category/manage-category.component';
 import { CategoriesService } from './categories.service';
 import { Category } from './categories.model';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
 @Component({
   selector: 'app-categories',
-  imports: [MatTableModule],
+  imports: [MatTableModule, MatButtonModule, MatMenuModule],
   templateUrl: './categories.component.html',
   styleUrl: './categories.component.scss',
 })
 export class CategoriesComponent implements OnInit {
   private readonly dialogService = inject(DialogService);
-  displayedColumns = signal<string[]>(['name']).asReadonly();
+  displayedColumns = signal<string[]>(['name', 'actions']).asReadonly();
   private readonly categoriesService = inject(CategoriesService);
   dataSource: Category[] = [];
   ngOnInit(): void {
@@ -26,9 +28,9 @@ export class CategoriesComponent implements OnInit {
       error: (err) => {},
     });
   }
-  addCategory() {
+  addCategory(category?: Category) {
     this.dialogService
-      .openAddEditDialog(ManageCategoryComponent)
+      .openAddEditDialog(ManageCategoryComponent, { data: category })
       .afterClosed()
       .subscribe({
         next: (value) => {
