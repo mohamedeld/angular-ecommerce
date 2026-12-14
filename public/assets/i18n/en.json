@@ -27,7 +27,8 @@
     "SLUG": "Slug",
     "ACTIVE": "Active",
     "ADD_CATEGORY": "Add Category",
-    "UPDATE_CATEGORY": "Update Category"
+    "UPDATE_CATEGORY": "Update Category",
+    "IMAGE": "Image"
   },
   "COMMON": {
     "CANCEL": "Cancel",

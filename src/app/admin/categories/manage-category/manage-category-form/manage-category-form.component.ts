@@ -6,7 +6,14 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { Component, inject, input, OnInit, viewChild } from '@angular/core';
+import {
+  Component,
+  inject,
+  input,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
@@ -17,6 +24,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Observable } from 'rxjs';
 import { MatDialogRef } from '@angular/material/dialog';
 import { ManageCategoryComponent } from '../manage-category.component';
+import { ImageUploadService } from '../../../../shared/services/image-upload.service';
 
 @Component({
   selector: 'app-manage-category-form',
@@ -39,6 +47,10 @@ export class ManageCategoryFormComponent implements OnInit {
   readonly category = input<Category>();
   readonly formDirective =
     viewChild.required<FormGroupDirective>('formDirective');
+  private readonly imageUploadService = inject(ImageUploadService);
+
+  imagePreview = signal<string | null>(null);
+  isUploading = signal(false);
 
   ngOnInit(): void {
     if (this.category()) {
@@ -63,6 +75,36 @@ export class ManageCategoryFormComponent implements OnInit {
     parentId: new FormControl<string | null>(null),
     productsCount: [0, Validators.min(0)],
   });
+  onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input?.files?.[0];
+
+    if (!file) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      this.toastr.error('Please select a valid image', 'Invalid file');
+      input.value = '';
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      this.toastr.error('Image size must be less than 2MB', 'Invalid file');
+      input.value = '';
+      return;
+    }
+    this.isUploading.set(true);
+    this.imageUploadService.uploadImage(file).subscribe({
+      next: (response) => {
+        this.form.patchValue({
+          imageUrl: response?.secure_url,
+        });
+        this.imagePreview.set(response?.secure_url);
+        this.isUploading.set(false);
+      },
+      error: () => {
+        this.isUploading.set(false);
+        this.toastr.error('Image upload failed', 'Error');
+      },
+    });
+  }
   patchForm() {
     const category = this.category();
     if (category) {
@@ -84,9 +126,18 @@ export class ManageCategoryFormComponent implements OnInit {
         isActive,
         productsCount,
       });
+      this.imagePreview.set(imageUrl || null);
     }
   }
+  removeImage(): void {
+    this.form.patchValue({
+      imageUrl: null,
+    });
+
+    this.imagePreview.set(null);
+  }
   save(event: Event) {
+    if (this.isUploading()) return;
     this.formDirective().onSubmit(event);
     if (this.form.valid) {
       const category = this.form.getRawValue() as CreateCategory;

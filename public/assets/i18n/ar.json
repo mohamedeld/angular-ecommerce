@@ -27,7 +27,8 @@
     "SLUG": "الرابط المختصر",
     "ACTIVE": "نشط",
     "ADD_CATEGORY": "إضافة تصنيف",
-    "UPDATE_CATEGORY": "تعديل تصنيف"
+    "UPDATE_CATEGORY": "تعديل تصنيف",
+    "IMAGE": "الصورة"
   },
   "COMMON": {
     "CANCEL": "إلغاء",

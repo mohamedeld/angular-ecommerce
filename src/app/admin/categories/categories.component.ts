@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
+import { ToastrService } from 'ngx-toastr';
 import { DialogService } from '../../core/services/dialog.service';
 import { ManageCategoryComponent } from './manage-category/manage-category.component';
 import { CategoriesService } from './categories.service';
@@ -7,7 +8,6 @@ import { Category } from './categories.model';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { ConfirmDeleteDialogService } from '../../shared/services/confirm-delete-dialog.service';
-import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-categories',
   imports: [MatTableModule, MatButtonModule, MatMenuModule],

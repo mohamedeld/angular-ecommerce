@@ -36,7 +36,51 @@
       <textarea matInput formControlName="en"></textarea>
     </mat-form-field>
   </div>
+  <!-- Category Image -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <label class="form-label">
+        {{ "MANAGE_CATEGORY.IMAGE" | translate }}
+      </label>
 
+      <div class="image-upload-container">
+        @if (imagePreview()) {
+          <div class="image-preview">
+            <img [src]="imagePreview()" alt="Category preview" />
+
+            <button
+              type="button"
+              class="btn btn-danger btn-sm remove-image"
+              (click)="removeImage()"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        } @else {
+          <label for="categoryImage" class="upload-placeholder">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Choose an image</span>
+            <small>PNG, JPG or WEBP</small>
+          </label>
+        }
+
+        <input
+          id="categoryImage"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          class="d-none"
+          (change)="onImageSelected($event)"
+        />
+      </div>
+
+      @if (isUploading()) {
+        <div class="mt-2 text-muted">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          Uploading image...
+        </div>
+      }
+    </div>
+  </div>
   <div class="row">
     <mat-form-field class="col-md-6 col-12">
       <mat-label>{{ "MANAGE_CATEGORY.SLUG" | translate }}</mat-label>
