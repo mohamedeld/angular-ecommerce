@@ -6,6 +6,8 @@ import { CategoriesService } from './categories.service';
 import { Category } from './categories.model';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+import { ConfirmDeleteDialogService } from '../../shared/services/confirm-delete-dialog.service';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-categories',
   imports: [MatTableModule, MatButtonModule, MatMenuModule],
@@ -14,8 +16,14 @@ import { MatMenuModule } from '@angular/material/menu';
 })
 export class CategoriesComponent implements OnInit {
   private readonly dialogService = inject(DialogService);
+  private readonly toastr = inject(ToastrService);
+
   displayedColumns = signal<string[]>(['name', 'actions']).asReadonly();
   private readonly categoriesService = inject(CategoriesService);
+  private readonly confirmDeleteDialogService = inject(
+    ConfirmDeleteDialogService,
+  );
+
   dataSource: Category[] = [];
   ngOnInit(): void {
     this.getCategories();
@@ -30,7 +38,10 @@ export class CategoriesComponent implements OnInit {
   }
   addCategory(category?: Category) {
     this.dialogService
-      .openAddEditDialog(ManageCategoryComponent, { data: category })
+      .openAddEditDialog(ManageCategoryComponent, {
+        data: category,
+        disableClose: true,
+      })
       .afterClosed()
       .subscribe({
         next: (value) => {
@@ -38,6 +49,28 @@ export class CategoriesComponent implements OnInit {
             this.getCategories();
           }
         },
+      });
+  }
+  remove(category: Category) {
+    this.confirmDeleteDialogService
+      .confirm('Confirm Delete', 'Are you sure you want to delete this item ?')
+      .then((confirmed) => {
+        if (confirmed && category) {
+          this.categoriesService
+            .removeCategory(category.id as string)
+            .subscribe({
+              next: (value) => {
+                this.toastr.success('Category Delete successfully', 'Success');
+                this.getCategories();
+              },
+              error: (err) => {
+                this.toastr.error(
+                  'Something went wrong while adding the category',
+                  'Error',
+                );
+              },
+            });
+        }
       });
   }
 }

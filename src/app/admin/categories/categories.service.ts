@@ -21,6 +21,9 @@ export class CategoriesService {
       category,
     );
   }
+  removeCategory(id: string): Observable<any> {
+    return this.apiService.deleteRequest(`categories/${id}`);
+  }
   getAllCategories(): Observable<Category[]> {
     return this.apiService.getRequest<Category[]>('categories').pipe(
       map((data) => {
