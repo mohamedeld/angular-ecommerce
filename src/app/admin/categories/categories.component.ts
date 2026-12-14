@@ -18,7 +18,11 @@ export class CategoriesComponent implements OnInit {
   private readonly dialogService = inject(DialogService);
   private readonly toastr = inject(ToastrService);
 
-  displayedColumns = signal<string[]>(['name', 'actions']).asReadonly();
+  displayedColumns = signal<string[]>([
+    'image',
+    'name',
+    'actions',
+  ]).asReadonly();
   private readonly categoriesService = inject(CategoriesService);
   private readonly confirmDeleteDialogService = inject(
     ConfirmDeleteDialogService,

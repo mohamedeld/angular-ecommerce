@@ -1,1 +1,69 @@
-<p>products works!</p>
+<div class="table-container">
+  <div class="table-header">
+    <div class="header-info">
+      <h3>Products</h3>
+      <span class="text-muted"> {{ dataSource.length }} products </span>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-dark add-category-btn"
+      (click)="addProduct()"
+    >
+      <i class="fa-solid fa-plus me-2"></i>
+      Add Product
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table mat-table [dataSource]="dataSource" class="categories-table">
+      <ng-container matColumnDef="image">
+        <th mat-header-cell *matHeaderCellDef>Image</th>
+
+        <td mat-cell *matCellDef="let element">
+          <div class="category-image">
+            @if (element.imageUrl) {
+              <img [src]="element.imageUrl" [alt]="element.name.en" />
+            } @else {
+              <span class="image-placeholder">
+                <i class="fa-solid fa-image"></i>
+              </span>
+            }
+          </div>
+        </td>
+      </ng-container>
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+
+        <td mat-cell *matCellDef="let element">
+          <div class="category-name">
+            <span class="category-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <span>{{ element.name.en }}</span>
+          </div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+
+        <td mat-cell *matCellDef="let element">
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="addProduct(element)">Edit</button>
+            <button mat-menu-item class="text-danger" (click)="remove(element)">
+              Delete
+            </button>
+          </mat-menu>
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <i class="fa-solid fa-ellipsis"></i>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+
+      <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
+    </table>
+  </div>
+</div>

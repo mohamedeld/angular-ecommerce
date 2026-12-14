@@ -1,0 +1,33 @@
+<div
+  mat-dialog-title
+  class="w-100 d-flex justify-content-between align-content-center"
+>
+  <div class="fw-bold">
+    {{
+      data
+        ? ("MANAGE_CATEGORY.UPDATE_CATEGORY" | translate)
+        : ("MANAGE_CATEGORY.ADD_CATEGORY" | translate)
+    }}
+  </div>
+
+  <button
+    class="btn border-0 d-flex justify-content-center align-items-center"
+    mat-dialog-close
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div mat-dialog-content>
+  <app-manage-product-form [product]="data" />
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button mat-dialog-close>
+    {{ "COMMON.CANCEL" | translate }}
+  </button>
+
+  <button mat-button cdkFocusInitial (click)="save($event)">
+    {{ "COMMON.SAVE" | translate }}
+  </button>
+</div>

@@ -1,0 +1,178 @@
+<form [formGroup]="form" #formDirective="ngForm" class="bg-white rounded p-4">
+  <!-- Names -->
+  <div formGroupName="name" class="row">
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_PRODUCT.ARABIC_NAME" | translate }}</mat-label>
+      <input type="text" matInput formControlName="ar" />
+
+      @if (form.get("name.ar")?.hasError("required")) {
+        <mat-error>
+          {{ "MANAGE_PRODUCT.ARABIC_NAME_REQUIRED" | translate }}
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_PRODUCT.ENGLISH_NAME" | translate }}</mat-label>
+      <input type="text" matInput formControlName="en" />
+
+      @if (form.get("name.en")?.hasError("required")) {
+        <mat-error>
+          {{ "MANAGE_PRODUCT.ENGLISH_NAME_REQUIRED" | translate }}
+        </mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <!-- Descriptions -->
+  <div formGroupName="description" class="row">
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{
+        "MANAGE_PRODUCT.ARABIC_DESCRIPTION" | translate
+      }}</mat-label>
+      <textarea matInput formControlName="ar" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{
+        "MANAGE_PRODUCT.ENGLISH_DESCRIPTION" | translate
+      }}</mat-label>
+      <textarea matInput formControlName="en" rows="3"></textarea>
+    </mat-form-field>
+  </div>
+
+  <!-- Product Image -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <label class="form-label">
+        {{ "MANAGE_PRODUCT.IMAGE" | translate }}
+      </label>
+
+      <div class="image-upload-container">
+        @if (imagePreview()) {
+          <div class="image-preview">
+            <img [src]="imagePreview()" alt="Product preview" />
+
+            <button
+              type="button"
+              class="btn btn-danger btn-sm remove-image"
+              (click)="removeImage()"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        } @else {
+          <label for="productImage" class="upload-placeholder">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>{{ "MANAGE_PRODUCT.CHOOSE_IMAGE" | translate }}</span>
+            <small>{{ "MANAGE_PRODUCT.IMAGE_FORMATS" | translate }}</small>
+          </label>
+        }
+
+        <input
+          id="productImage"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          class="d-none"
+          (change)="onImageSelected($event)"
+        />
+      </div>
+
+      @if (isUploading()) {
+        <div class="mt-2 text-muted">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          {{ "MANAGE_PRODUCT.UPLOADING_IMAGE" | translate }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Category and Price -->
+  <div class="row">
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_PRODUCT.CATEGORY" | translate }}</mat-label>
+
+      <mat-select formControlName="categoryId">
+        @for (category of categories(); track category.id) {
+          <mat-option [value]="category.id">
+            {{ category.name.en }}
+          </mat-option>
+        }
+      </mat-select>
+
+      @if (form.get("categoryId")?.hasError("required")) {
+        <mat-error>
+          {{ "MANAGE_PRODUCT.CATEGORY_REQUIRED" | translate }}
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field class="col-md-6 col-12">
+      <mat-label>{{ "MANAGE_PRODUCT.PRICE" | translate }}</mat-label>
+      <input type="number" matInput formControlName="price" />
+
+      @if (form.get("price")?.hasError("required")) {
+        <mat-error>
+          {{ "MANAGE_PRODUCT.PRICE_REQUIRED" | translate }}
+        </mat-error>
+      }
+
+      @if (form.get("price")?.hasError("min")) {
+        <mat-error>
+          {{ "MANAGE_PRODUCT.PRICE_MIN" | translate }}
+        </mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <!-- Sale -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <mat-slide-toggle formControlName="isSale" color="primary">
+        {{ "MANAGE_PRODUCT.IS_SALE" | translate }}
+      </mat-slide-toggle>
+    </div>
+  </div>
+
+  @if (form.get("isSale")?.value) {
+    <div class="row">
+      <mat-form-field class="col-md-6 col-12">
+        <mat-label>{{ "MANAGE_PRODUCT.SALE_PRICE" | translate }}</mat-label>
+        <input type="number" matInput formControlName="salePrice" />
+
+        @if (form.get("salePrice")?.hasError("required")) {
+          <mat-error>
+            {{ "MANAGE_PRODUCT.SALE_PRICE_REQUIRED" | translate }}
+          </mat-error>
+        }
+
+        @if (form.get("salePrice")?.hasError("invalidSalePrice")) {
+          <mat-error>
+            {{ "MANAGE_PRODUCT.SALE_PRICE_INVALID" | translate }}
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>
+  }
+
+  <!-- Tags -->
+  <div class="row">
+    <mat-form-field class="col-12">
+      <mat-label>{{ "MANAGE_PRODUCT.TAGS" | translate }}</mat-label>
+      <mat-select formControlName="tags" multiple>
+        @for (tag of availableTags; track tag) {
+          <mat-option [value]="tag">{{ tag }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Active -->
+  <div class="row">
+    <div class="col-12">
+      <mat-slide-toggle formControlName="isActive" color="primary">
+        {{ "MANAGE_PRODUCT.ACTIVE" | translate }}
+      </mat-slide-toggle>
+    </div>
+  </div>
+</form>
